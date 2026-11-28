@@ -1,0 +1,8 @@
+Cardano MMM Sum KES reference, leaf swap measurement
+  Ed25519   pk 32 sig 64
+  ML-DSA-44 pk 1312 sig 2420
+
+  swept 64 periods, all_sizes_exact true, all_verify_and_reject true
+Ed25519 Sum6  sig_bytes 448  expected 448  match true  verify_all true  verify_median_us 20.8
+  swept 64 periods, all_sizes_exact true, all_verify_and_reject true
+ML-DSA-44 Sum6  sig_bytes 5364  expected 5364  match true  verify_all true  verify_median_us 50.9
