@@ -236,6 +236,35 @@ fn run<L: Leaf>(depth: u32) {
         all_ok,
         median_us
     );
+
+    let m = median_of(16, || {
+        let _ = subtree_vk::<L>(&master, depth);
+    });
+    let (leaf_pk, leaf_sk) = L::keygen(&master);
+    let g = median_of(64, || {
+        let _ = L::keygen(&master);
+    });
+    let s = median_of(64, || {
+        let _ = L::sign(&leaf_sk, msg);
+    });
+    let _ = leaf_pk;
+    println!(
+        "  full_tree_keygen_ms {:.3}  leaf_keygen_us {:.1}  leaf_sign_us {:.1}",
+        m / 1_000_000.0,
+        g / 1000.0,
+        s / 1000.0
+    );
+}
+
+fn median_of<F: FnMut()>(n: usize, mut f: F) -> f64 {
+    let mut times = Vec::with_capacity(n);
+    for _ in 0..n {
+        let t0 = std::time::Instant::now();
+        f();
+        times.push(t0.elapsed().as_nanos());
+    }
+    times.sort_unstable();
+    times[n / 2] as f64
 }
 
 fn hex(bytes: &[u8]) -> String {
