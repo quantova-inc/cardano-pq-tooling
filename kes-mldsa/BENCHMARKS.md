@@ -33,7 +33,7 @@ The improvement is the quantum security row. Block production moves from a leaf
 Shor breaks to a NIST standardized lattice leaf, with the tree, the forward
 security proof, and the verify path unchanged. The cost is a larger header, 448
 bytes to 5364, and verify, keygen and signing that stay in the microsecond to
-low millisecond range against a 20 second slot.
+low millisecond range against a block interval of about twenty seconds.
 
 ## Against the Falcon-512 leaf measured in PR 1320
 
