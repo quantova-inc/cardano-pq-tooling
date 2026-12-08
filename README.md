@@ -2,7 +2,7 @@
 
 Tooling and conformance evidence for the Cardano CIP-0206 post quantum
 signature verification builtins. These cover the ML-DSA and SLH-DSA schemes
-from FIPS 204 and FIPS 205. The work here is maintained by Quantova.
+from FIPS 204 and FIPS 205. The work here is authored and maintained by Paul O'Neil, founder of Quantova, at github.com/paul-o-neil.
 
 ## verify-cip0206.py
 
