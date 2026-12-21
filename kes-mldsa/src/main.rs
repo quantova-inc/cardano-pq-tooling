@@ -146,8 +146,7 @@ impl Leaf for MlDsa44Leaf {
     fn keygen(seed: &[u8; 32]) -> (Vec<u8>, Vec<u8>) {
         use fips204::ml_dsa_44;
         use fips204::traits::{KeyGen, SerDes};
-        let mut rng = ChaCha20Rng::from_seed(*seed);
-        let (pk, sk) = ml_dsa_44::KG::try_keygen_with_rng(&mut rng).expect("keygen");
+        let (pk, sk) = ml_dsa_44::KG::keygen_from_seed(seed);
         (pk.into_bytes().to_vec(), sk.into_bytes().to_vec())
     }
     fn sign(sk: &[u8], msg: &[u8]) -> Vec<u8> {
